@@ -1,7 +1,6 @@
 version: '3.8'
 
 services:
-  # MongoDB Database
   mongodb:
     image: mongo:6
     container_name: car-marketplace-db
@@ -14,15 +13,13 @@ services:
       MONGO_INITDB_DATABASE: car_marketplace
     volumes:
       - mongodb_data:/data/db
-      - ./backend/src/config/init-db.js:/docker-entrypoint-initdb.d/init-db.js:ro
     networks:
       - car-network
 
-  # Backend API
   backend:
     build:
       context: ./backend
-      dockerfile: ../Dockerfile.backend
+      dockerfile: Dockerfile
     container_name: car-marketplace-api
     restart: always
     ports:
@@ -40,11 +37,10 @@ services:
     networks:
       - car-network
 
-  # Frontend
   frontend:
     build:
       context: ./frontend
-      dockerfile: ../Dockerfile.frontend
+      dockerfile: Dockerfile
     container_name: car-marketplace-web
     restart: always
     ports:
@@ -59,7 +55,6 @@ services:
     networks:
       - car-network
 
-  # Nginx Reverse Proxy
   nginx:
     image: nginx:alpine
     container_name: car-marketplace-nginx
